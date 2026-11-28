@@ -2365,7 +2365,7 @@ async function visit(doc){const gen=GEN,src=doc.src,kind=src==='bucho'?'bucho':'
   const path=visitPath(src);
   try{if(!await walkAlong(g,path,230,gen))return;
     const me=pt('self'),stand=path[path.length-1];face(g,Math.atan2(me.y-stand.y,me.x-stand.x),0,false);
-    const b=document.createElementNS(NS,'g');const hb=(textW('ちょっといい？',11,1)+16)/2;b.innerHTML=`<path d="M${-hb} -64 h${hb*2} v20 h${-hb+4} l-6 7 l-2 -7 h${-hb+4} z" fill="var(--paper)" stroke="var(--ink)"/><text y="-50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">ちょっといい？</text>`;g.appendChild(b);
+    const bt=['A','B','C'].includes(src)?'失礼します':'ちょっといい？';const b=document.createElementNS(NS,'g');const hb=(textW(bt,11,1)+16)/2;b.innerHTML=`<path d="M${-hb} -64 h${hb*2} v20 h${-hb+4} l-6 7 l-2 -7 h${-hb+4} z" fill="var(--paper)" stroke="var(--ink)"/><text y="-50" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">${bt}</text>`;g.appendChild(b);
     fly(stand,me,{dur:500,red:true,lift:20}).catch(()=>{});
     await new Promise(r=>setTimeout(r,1100));b.remove();if(gen!==GEN)return;
     await walkAlong(g,path.slice().reverse(),230,gen);}
